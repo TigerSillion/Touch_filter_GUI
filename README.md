@@ -36,7 +36,7 @@ Linux/macOS 用 `python3 -m venv .venv`，随后 `.venv/bin/python -m pip instal
 4. 观察同一段样本上原始曲线和滤波曲线的差异。曲线拾取（5 像素容差）可显示样本坐标，通过弹出菜单尝试颜色、线型、线宽、高亮等；滤波后同一源的图例会按滤波类型组合显示。当前源码某些样式/坐标操作有未接通的控件，详见末尾注意事项。
 5. 如果想从干净的原始列重来，重新加载原 CSV。**“清除所有滤波器”只取消滤波器勾选和清空 active_filters，不会删除已经追加到 DataFrame 的新列。** GUI 没有接通保存 CSV 的按钮。
 
-![从 CSV 到四种对照通道的实际数据流](docs/images/data-flow.svg)
+![从 CSV 到四种对照通道的实际数据流](docs/images/data-flow-zh.svg)
 
 图为原创的源码数据流示意，不是 GUI 截图。
 
@@ -104,7 +104,7 @@ d.to_csv("button_clean.csv", index=False)
 
 ### 看一次历史记录里真正发生的“跨线”
 
-![归档 CS 片段阈值与处理列](docs/images/archived-threshold.svg)
+![归档 CS 片段阈值与处理列](docs/images/archived-threshold-zh.svg)
 
 上图取 230 MHz 后处理表的第 43,774–43,821 个零基数据行，直接重绘已公开的数据。局部基线 46,775、Threshold=800，B+T=47,575。
 
@@ -146,7 +146,7 @@ d.to_csv("button_clean.csv", index=False)
 
 EMA 若输入 float，α=0.1 且阶跃为 100 counts，则稳态误差按 0.9 的幂次衰减，从 y0=0 起，经过 ceil(log(0.1)/log(0.9))=22 次更新才达到最终值的 90%。若只是举例 fs=60 Hz，相当于约 0.367 s；不能拿这个假设去描述仓库真实采样周期。更重要：在当前 GUI 源码中 `np.zeros_like(data)` 会继承整型；当输入 [0,5,5,5]、α=0.1 时，输出可能一直卡在 [0,0,0,0]，而浮点型是 [0,0.5,0.95,1.355]。迁移到 MCU 前明确数据类型、舍入和缩放。
 
-![100 counts 单点脉冲的合成实验](docs/images/pulse-response.svg)
+![100 counts 单点脉冲的合成实验](docs/images/pulse-response-zh.svg)
 
 图中的 9 点输入是合成浮点数 [0,0,0,0,100,0,0,0,0]。已从当前源码提取 TouchFilter 类、实际执行，结果如下：
 
